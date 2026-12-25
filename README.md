@@ -77,6 +77,7 @@ Needs Python 3.10 or newer and a Postgres database you can write to.
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .              # makes `python -m helpdesk...` work from a checkout
 
 cp .env.example .env          # then fill in DATABASE_URL and OPENAI_API_KEY
 
@@ -87,6 +88,8 @@ psql "$DATABASE_URL" -f db/seed.sql
 python -m helpdesk.cli ingest                     # chunk, embed, index the policies
 python -m helpdesk.cli ask "how many casual leaves do I get?"
 python -m helpdesk.cli voice                      # talk to it
+
+pytest                                            # the tests that mark what is missing
 ```
 
 Right now `ingest`, `ask` and `voice` each stop with a `NotImplementedError` that names the TODO they are waiting on. `python -m helpdesk.cli ask "..."` without a `.env` stops earlier, with a message listing the missing settings.
